@@ -1,5 +1,0 @@
-#!/bin/sh
-# Arrête et supprime le conteneur.
-set -eu
-cd "$(dirname "$0")/.."
-docker compose down "$@"

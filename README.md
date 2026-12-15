@@ -13,15 +13,17 @@ Page statique en HTML, CSS et JavaScript, sans dépendance ni build.
 Avec Docker :
 
 ```sh
-bin/up            # construit l'image et démarre → http://localhost:8080
-bin/logs          # suit les logs
-bin/down          # arrête
+bin/console.sh up       # construit l'image et démarre → http://localhost:8080
+bin/console.sh logs     # suit les logs
+bin/console.sh status   # état du conteneur
+bin/console.sh restart  # reconstruit et redémarre
+bin/console.sh down     # arrête
 ```
 
 Le port se règle avec la variable `PORT` :
 
 ```sh
-PORT=3000 bin/up
+PORT=3000 bin/console.sh up
 # ou durablement :
 cp .env.example .env   # puis modifier PORT
 ```
@@ -37,7 +39,7 @@ js/music.js       moteur musical (notes, accords, clavier, doigtés, probabilit�
 js/app.js         interface
 Dockerfile        image BusyBox httpd (~5 Mo) contenant le site
 compose.yaml      service, port via $PORT
-bin/              up, down, logs
+bin/console.sh    up, down, restart, logs, status
 ```
 
 ## Licence
