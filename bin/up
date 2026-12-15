@@ -1,0 +1,7 @@
+#!/bin/sh
+# Construit l'image et démarre le site en arrière-plan.
+# Port : variable PORT (ou fichier .env), 8080 par défaut.
+set -eu
+cd "$(dirname "$0")/.."
+docker compose up -d --build "$@"
+echo "→ http://localhost:${PORT:-$(sed -n 's/^PORT=//p' .env 2>/dev/null | tail -n1 | grep . || echo 8080)}"

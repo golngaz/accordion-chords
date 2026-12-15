@@ -1,0 +1,5 @@
+#!/bin/sh
+# Suit les logs du serveur.
+set -eu
+cd "$(dirname "$0")/.."
+docker compose logs -f "$@"

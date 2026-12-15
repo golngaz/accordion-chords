@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accords main gauche – accordéon</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Accords main gauche</h1>
+      <p class="tagline">Combiner les boutons Stradella pour obtenir tous les accords, retrouver un accord à partir de quelques notes, ou analyser un mélange.</p>
+    </div>
+    <div class="settings">
+      <label>Clavier
+        <select id="size">
+          <option value="120" selected>120 basses</option>
+          <option value="96">96 basses</option>
+          <option value="72">72 basses</option>
+          <option value="48">48 basses</option>
+        </select>
+      </label>
+      <label>Notation
+        <select id="notation">
+          <option value="fr" selected>Do Ré Mi</option>
+          <option value="en">C D E</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" data-mode="lib" role="tab">Accord → boutons</button>
+    <button class="tab" data-mode="notes" role="tab">Notes → accords</button>
+    <button class="tab" data-mode="free" role="tab">Clavier libre → accords</button>
+  </nav>
+
+  <main>
+    <section id="controls" class="panel"></section>
+
+    <section class="kb-wrap">
+      <div id="kb" class="kb-scroll"></div>
+      <div class="kb-bar">
+        <div id="kb-notes"></div>
+        <button id="play" class="btn primary">▶ Écouter</button>
+      </div>
+    </section>
+
+    <section id="results"></section>
+  </main>
+
+  <footer>
+    Disposition Stradella standard : rangées contre-basses, basses, majeur, mineur, septième (sans quinte), diminué (fondamentale, tierce mineure, 7e diminuée). Colonnes en cycle des quintes. Les points sous Do, Mi et La♭ figurent les repères tactiles.
+  </footer>
+
+  <script src="js/music.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
